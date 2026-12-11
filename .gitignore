@@ -1,0 +1,34 @@
+build/build
+
+# Compiled Lua Bytecode
+*.luac
+luac.out
+
+# Native C Modules & Shared Libraries
+*.so
+*.so.*
+*.dylib
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+
+# Generated Wrapper Code (SWIG / tolua++)
+*_wrap.c
+*_wrap.cxx
+*_wrap.h
+
+# LuaRocks & Dependencies
+.luarocks/
+lua_modules/
+*.rock
+
+# Build Directories
+build/
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
