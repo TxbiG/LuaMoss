@@ -1,0 +1,21 @@
+name: LuaMoss Sanitizers
+on: [push, pull_request]
+
+jobs:
+  asan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.4
+        run: sudo apt-get update && sudo apt-get install -y lua5.4 liblua5.4-dev
+      - name: Build LuaMoss with ASan
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Debug -DLUAMOSS_ASAN=ON && cmake --build build -j
+      - name: Run Lua Tests with ASan Preloaded
+        run: |
+          ASAN_LIB=$(gcc -print-file-name=libasan.so)
+          LUA_CPATH="./build/?.so;;" \
+          LD_PRELOAD=$ASAN_LIB \
+          ASAN_OPTIONS="detect_leaks=1" \
+          UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1" \
+          lua5.4 tests/run_tests.lua
+
