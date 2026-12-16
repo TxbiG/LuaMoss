@@ -12,6 +12,8 @@ if(NOT MOSS_FRAMEWORK_DIR)
     set(MOSS_FRAMEWORK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../Moss")
 endif()
 
+option(LUAMOSS_ASAN "Enable ASan + UBSan for Lua C module" OFF)
+
 get_filename_component(
     MOSS_FRAMEWORK_DIR
     "${MOSS_FRAMEWORK_DIR}"
@@ -25,6 +27,12 @@ endif()
 
 # Lua 5.4
 find_package(Lua 5.4 QUIET)
+
+if(LUAMOSS_ASAN)
+    add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer -g)
+    add_link_options(-fsanitize=address,undefined)
+endif()
+
 
 if(NOT TARGET Lua::Lua)
     FetchContent_Declare(
